@@ -1,0 +1,26 @@
+@import url('https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&family=Montserrat:wght@700;800;900&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  body { @apply m-0 bg-mist font-sans text-night antialiased; }
+  h1,h2,h3,h4 { @apply font-display; }
+  input,select,textarea { @apply min-h-12 text-base; }
+}
+
+@layer components {
+  .container-page { @apply mx-auto max-w-7xl px-4 lg:px-8; }
+  .btn-gold { @apply inline-flex items-center justify-center rounded-md bg-gold px-6 py-3 font-black text-night transition hover:-translate-y-0.5 hover:bg-yellow-300; }
+  .btn-outline { @apply inline-flex items-center justify-center rounded-md border-2 border-white px-6 py-3 font-black text-white transition hover:bg-white hover:text-night; }
+  .card { @apply rounded-xl bg-white shadow-card; }
+  .field { @apply mt-1 w-full rounded-lg border border-slate-300 bg-white px-4 py-3 outline-none transition focus:border-royal focus:ring-2 focus:ring-royal/15; }
+}
+
+*,
+*::before,
+*::after {
+  border-radius: 0 !important;
+  .label { @apply text-sm font-bold text-night; }
+}

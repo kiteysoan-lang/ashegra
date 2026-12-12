@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="256" fill="#071E4A"/>
+  <circle cx="256" cy="256" r="205" fill="none" stroke="#FFD700" stroke-width="18"/>
+  <path d="M256 112c-22 58-66 88-115 112 55 3 94 23 115 61 21-38 60-58 115-61-49-24-93-54-115-112Z" fill="#FFFFFF"/>
+  <path d="M256 285c-36 17-75 39-112 77 54-3 91-17 112-49 21 32 58 46 112 49-37-38-76-60-112-77Z" fill="#0B3C9B"/>
+  <text x="256" y="423" fill="#FFD700" font-family="Arial,sans-serif" font-size="58" font-weight="900" text-anchor="middle">AS HEGRA</text>
+</svg>
