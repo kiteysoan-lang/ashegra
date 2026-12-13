@@ -12,7 +12,7 @@ export function AdminLogin(){
  return <div className="grid min-h-screen place-items-center bg-night px-4"><form onSubmit={submit} className="w-full max-w-md rounded-xl bg-white p-8 shadow-2xl"><img src="/logo-as-hegra.jpeg" alt="AS Hegra" className="mx-auto h-16 w-16 bg-white object-contain"/><h1 className="mt-5 text-center text-3xl text-night">Administration</h1><div className="mt-7 space-y-4"><label className="label">Email<input type="email" required value={email} onChange={e=>setEmail(e.target.value)} className="field"/></label><label className="label">Mot de passe<input type="password" required value={password} onChange={e=>setPassword(e.target.value)} className="field"/></label></div><button disabled={loading} className="btn-gold mt-6 w-full">{loading?'Connexion...':'Se connecter'}</button><Link to="/" className="mt-5 block text-center text-sm text-slate-500">Retour au site</Link></form></div>
 }
 
-export function ProtectedRoute({children}){const {session,loading}=useAuth();if(loading)return <div className="grid min-h-screen place-items-center">Chargement...</div>;if(!session&&!isSupabaseConfigured)return children;return session?children:<Navigate to="/admin/login" replace/>}
+export function ProtectedRoute({children}){const {session,loading}=useAuth();if(loading)return <div className="grid min-h-screen place-items-center">Chargement...</div>;return isSupabaseConfigured&&session?children:<Navigate to="/admin/login" replace/>}
 
 export function AdminLayout(){
  const [open,setOpen]=useState(false); const {signOut}=useAuth(); const location=useLocation()

@@ -8,6 +8,7 @@ import News, { ArticleDetail } from './pages/public/News'
 import Academy from './pages/public/Academy'
 import Contact from './pages/public/Contact'
 import Effectif from './pages/public/Effectif'
+import Privacy from './pages/public/Privacy'
 import { AcademyAdmin, AdminLayout, AdminLogin, CrudPage, Dashboard, MessagesAdmin, PartnersAdmin, ProtectedRoute } from './pages/admin/Admin'
 
 export default function App() {
@@ -24,6 +25,7 @@ export default function App() {
             <Route path="/actualites/:slug" element={<ArticleDetail />} />
             <Route path="/academie" element={<Academy />} />
             <Route path="/contact" element={<Contact />} />
+            <Route path="/confidentialite" element={<Privacy />} />
           </Route>
           <Route path="/admin/login" element={<AdminLogin />} />
           <Route path="/admin" element={<ProtectedRoute><AdminLayout /></ProtectedRoute>}>
