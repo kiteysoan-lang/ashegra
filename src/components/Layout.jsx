@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link, NavLink, Outlet } from 'react-router-dom'
-import { Menu, X, Download, Globe, Camera, Mail, Phone } from 'lucide-react'
+import { Menu, X, Download, Globe, Camera, Mail, Phone, House, Users, Newspaper, GraduationCap, Shield } from 'lucide-react'
 
 export function Brand({ light = false }) {
   return (
@@ -34,7 +34,7 @@ export function PublicLayout() {
   const links = [['/', 'Accueil'], ['/club', 'Le Club'], ['/effectif', 'Effectif'], ['/actualites', 'Actualités'], ['/academie', 'Académie'], ['/contact', 'Contact']]
 
   return (
-    <div className="min-h-screen bg-mist">
+    <div className="public-shell min-h-screen bg-mist">
       <header className="fixed inset-x-0 top-0 z-50 bg-night shadow-lg">
         <nav className="mx-auto flex h-20 max-w-7xl items-center justify-between px-4 lg:px-8">
           <Brand />
@@ -67,6 +67,29 @@ export function PublicLayout() {
         </div>
         <div className="border-t border-white/10 py-5 text-center text-xs text-white/50">© {new Date().getFullYear()} AS Hegra. Tous droits réservés.</div>
       </footer>
+      <nav aria-label="Navigation mobile" className="mobile-bottom-nav fixed inset-x-0 bottom-0 z-40 grid grid-cols-5 border-t border-slate-200 bg-white/95 shadow-[0_-8px_24px_rgba(7,30,74,.12)] backdrop-blur lg:hidden">
+        {[
+          ['/', 'Accueil', House],
+          ['/club', 'Club', Shield],
+          ['/effectif', 'Effectif', Users],
+          ['/actualites', 'Actus', Newspaper],
+          ['/academie', 'Académie', GraduationCap],
+        ].map(([to, label, Icon]) => (
+          <NavLink
+            key={to}
+            to={to}
+            end={to === '/'}
+            className={({ isActive }) => `flex min-h-16 flex-col items-center justify-center gap-1 px-1 text-[10px] font-bold transition ${isActive ? 'text-royal' : 'text-slate-500 hover:text-night'}`}
+          >
+            {({ isActive }) => (
+              <>
+                <Icon size={21} strokeWidth={isActive ? 2.5 : 2} />
+                <span>{label}</span>
+              </>
+            )}
+          </NavLink>
+        ))}
+      </nav>
     </div>
   )
 }

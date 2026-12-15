@@ -9,7 +9,7 @@ import Academy from './pages/public/Academy'
 import Contact from './pages/public/Contact'
 import Effectif from './pages/public/Effectif'
 import Privacy from './pages/public/Privacy'
-import { AcademyAdmin, AdminLayout, AdminLogin, CrudPage, Dashboard, MessagesAdmin, PartnersAdmin, ProtectedRoute } from './pages/admin/Admin'
+import { AcademyAdmin, AdminLayout, AdminLogin, CrudPage, Dashboard, HomeSlidesAdmin, MessagesAdmin, PartnersAdmin, ProtectedRoute } from './pages/admin/Admin'
 
 export default function App() {
   return (
@@ -33,6 +33,7 @@ export default function App() {
             <Route path="academie" element={<AcademyAdmin />} />
             <Route path="actualites" element={<CrudPage type="Actualités" />} />
             <Route path="matchs" element={<CrudPage type="Matchs" />} />
+            <Route path="banniere" element={<HomeSlidesAdmin />} />
             <Route path="partenaires" element={<PartnersAdmin />} />
             <Route path="messages" element={<MessagesAdmin />} />
           </Route>
